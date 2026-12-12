@@ -1,0 +1,129 @@
+{
+  "version": "v1",
+  "objectionRule": "Uma tentativa por objeção. Ao segundo não, agradeço e saio.",
+  "steps": [
+    {
+      "id": "abertura",
+      "title": "Abertura",
+      "blocks": [
+        { "type": "say", "text": "Bom dia, é da [barbearia]? Fala o Marcelo, Marcelo Pereira, de Coimbra." },
+        { "type": "say", "text": "Estive a ver [elogio] e queria saber se me podia ajudar com uma pergunta rápida." },
+        { "type": "cue", "text": "(pausa)" },
+        { "type": "say", "text": "Não sei se faz sentido para si, por isso diga-me logo se não. Estou a falar com barbeiros para perceber como gerem as marcações. Com quem estou a falar?" },
+        { "type": "if", "label": "Se estiver com cliente", "text": "Ligo mais tarde. A que horas costuma ter uma pausa?" }
+      ]
+    },
+    {
+      "id": "ponte",
+      "title": "Ponte",
+      "blocks": [
+        { "type": "say", "text": "[nome], como é que as marcações chegam hoje até si?" },
+        { "type": "note", "text": "A resposta dele manda mais do que o ramo da ficha." }
+      ]
+    },
+    {
+      "id": "descobrir",
+      "title": "Descobrir",
+      "branches": {
+        "sem": [
+          {
+            "type": "list",
+            "items": [
+              "Da última vez que o telefone tocou com um cliente na cadeira, o que fez?",
+              "E fora de horas, também lhe mandam mensagem?",
+              "Quantas faltas teve na semana passada, mais ou menos?",
+              "E o que acontece quando não consegue atender?"
+            ]
+          }
+        ],
+        "com": [
+          {
+            "type": "list",
+            "items": [
+              "E isso tem algum custo?",
+              "Os clientes novos, como chegam até si?",
+              "E há alguma coisa na [plataforma] que o chateie?"
+            ]
+          },
+          { "type": "if", "label": "Se nada o chateia", "text": "Faz todo o sentido, então está bem servido." },
+          { "type": "note", "text": "Agradecer e sair." }
+        ]
+      }
+    },
+    {
+      "id": "dor",
+      "title": "Dor",
+      "blocks": [
+        { "type": "say", "text": "Se percebi bem, [dor]. É isso?" },
+        { "type": "if", "label": "Se confirmar", "text": "E isso acontece muito?" }
+      ]
+    },
+    {
+      "id": "valor",
+      "title": "Valor",
+      "branches": {
+        "sem": [
+          { "type": "say", "text": "Faço páginas de marcação para barbearias. Os seus clientes marcam sozinhos, a qualquer hora, sem o interromper a meio de um corte." },
+          { "type": "say", "text": "E recebem um lembrete antes, para faltarem menos.", "when": "lembretes" }
+        ],
+        "com": [
+          { "type": "say", "text": "Faço páginas de marcação para barbearias. Não precisa de sair da [plataforma]. A página fica ao lado, com o seu nome, e dá-lhe uma presença sua." }
+        ]
+      }
+    },
+    {
+      "id": "pedido",
+      "title": "Pedido",
+      "blocks": [
+        { "type": "say", "text": "Posso fazer um rascunho para a [barbearia] com base no que me disse e mostrar-lhe? São 10 minutos, sem compromisso, e diz-me o que acha." }
+      ]
+    },
+    {
+      "id": "fecho",
+      "title": "Fecho",
+      "blocks": [
+        { "type": "say", "text": "Pode ser [dia] às [hora A] ou às [hora B]?", "when": "duasHoras" },
+        { "type": "say", "text": "Pode ser [dia] às [hora A]?", "when": "umaHora" },
+        { "type": "say", "text": "Pode ser [dia]?", "when": "semIntervalo" },
+        { "type": "note", "text": "Pergunta-lhe a hora da pausa.", "when": "semIntervalo" },
+        { "type": "say", "text": "Vou já enviar-lhe uma mensagem por WhatsApp para este número. Pode confirmar que chegou?" },
+        { "type": "say", "text": "Então fica [dia] às [hora]. Obrigado, [nome], bom trabalho." }
+      ]
+    }
+  ],
+  "objections": [
+    {
+      "id": "preco",
+      "label": "Preço",
+      "blocks": [
+        { "type": "say", "text": "Entre 300 e 400 €, valor único, depende do que precisar. Por isso prefiro mostrar primeiro.", "when": "dominioIncluido" },
+        { "type": "say", "text": "Entre 300 e 400 €, mais o domínio por ano, depende do que precisar. Por isso prefiro mostrar primeiro.", "when": "!dominioIncluido" }
+      ]
+    },
+    {
+      "id": "a-tratar",
+      "label": "A tratar",
+      "blocks": [{ "type": "say", "text": "Ah, está a tratar com alguém ou sozinho?" }]
+    },
+    {
+      "id": "ja-ligaram",
+      "label": "Já ligaram",
+      "blocks": [{ "type": "say", "text": "Deve estar farto. Só uma pergunta e não o volto a incomodar: como chegam hoje as marcações?" }]
+    },
+    {
+      "id": "mensagem",
+      "label": "Mensagem",
+      "blocks": [{ "type": "say", "text": "Mando. Para mandar algo que faça sentido: como chegam hoje as marcações?" }]
+    },
+    {
+      "id": "fresha",
+      "label": "Fresha",
+      "blocks": [{ "type": "say", "text": "Não precisa de sair. A página fica ao lado e leva-os para o Fresha. A diferença é ter algo seu." }]
+    },
+    {
+      "id": "estou-cheio",
+      "label": "Estou cheio",
+      "blocks": [{ "type": "say", "text": "Ainda bem! Obrigado pelo tempo." }]
+    }
+  ]
+}

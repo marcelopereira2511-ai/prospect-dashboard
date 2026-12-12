@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fichas de chamada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Ficha de chamada</a>
+    <nav class="topnav" aria-label="Páginas"><a href="/procurar.html">Procurar</a><a href="/script.html">Script</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Quem vais ligar hoje?</h1>
+      <p class="intro">Escreve o nome e a cidade. Em cerca de um minuto tens a ficha pronta, com o que interessa para a chamada.</p>
+
+      <form id="search" class="search">
+        <label class="field">
+          <span>Nome da barbearia</span>
+          <input name="name" type="text" required minlength="2" maxlength="120" autocomplete="off" placeholder="Barbearia Central">
+        </label>
+        <label class="field">
+          <span>Cidade</span>
+          <input name="city" type="text" required minlength="2" maxlength="80" autocomplete="off" placeholder="Braga">
+        </label>
+        <label class="field">
+          <span>Instagram <small>(opcional)</small></span>
+          <input name="instagram" type="text" maxlength="100" autocomplete="off" placeholder="@barbearia.central">
+        </label>
+        <button id="search-button" type="submit">Pesquisar</button>
+      </form>
+      <p id="search-status" class="status" role="status" aria-live="polite"></p>
+      <p class="hint">Não tens um nome? <a href="/procurar.html">Procura todas as barbearias de uma zona.</a></p>
+      <div id="banners"></div>
+    </section>
+
+    <section aria-labelledby="leads-title">
+      <div class="section-head">
+        <h2 id="leads-title" class="section-title">Fichas recentes</h2>
+        <button id="export-all" type="button" class="secondary small">Exportar todas (CSV)</button>
+      </div>
+      <p id="export-status" class="status" role="status" aria-live="polite"></p>
+      <ul id="leads" class="leads"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/home.js"></script>
+</body>
+</html>

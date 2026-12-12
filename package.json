@@ -1,0 +1,12 @@
+{
+  "name": "prospect-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ficha de chamada para prospeção de barbearias. Fase 1: teste de gravação e transcrição.",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}

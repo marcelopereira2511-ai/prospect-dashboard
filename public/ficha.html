@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de chamada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">← Fichas</a>
+    <nav class="topnav" aria-label="Páginas"><a href="/procurar.html">Procurar</a><a href="/script.html">Script</a></nav>
+    <span id="demo-badge" class="badge" hidden>Modo demonstração</span>
+  </header>
+
+  <main class="page ficha">
+    <div class="main-col">
+      <div class="tabs-row">
+        <div class="tabs" role="tablist" aria-label="Vistas da ficha">
+          <a class="tab active" id="tab-ficha" role="tab" href="#ficha" aria-controls="panel-ficha" aria-selected="true">Ficha</a>
+          <a class="tab" id="tab-chamada" role="tab" href="#chamada" aria-controls="panel-chamada" aria-selected="false" tabindex="-1">Chamada</a>
+        </div>
+        <button id="export-one" type="button" class="secondary small export-button">Exportar CSV</button>
+      </div>
+
+      <section id="panel-ficha" class="tab-panel" role="tabpanel" aria-labelledby="tab-ficha">
+        <div id="sheet" class="sheet" aria-live="polite"><p class="empty">A carregar…</p></div>
+      </section>
+
+      <section id="panel-chamada" class="tab-panel" role="tabpanel" aria-labelledby="tab-chamada" hidden>
+        <div id="call-tab"><p class="empty">A carregar o script…</p></div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Chamada">
+      <section class="card" aria-labelledby="outcome-title">
+        <h2 id="outcome-title">Resultado</h2>
+        <div id="outcome" class="outcomes" role="group" aria-labelledby="outcome-title"></div>
+
+        <h3 id="stop-title" class="mini-title">Parou em</h3>
+        <div id="stopped-at" class="stops" role="group" aria-labelledby="stop-title"></div>
+
+        <div class="call-status-row">
+          <p id="call-status" class="hint" role="status" aria-live="polite"></p>
+          <button id="new-call" type="button" class="secondary small">Nova chamada</button>
+        </div>
+        <p id="side-status" class="status" role="status" aria-live="polite"></p>
+
+        <label class="field pain-field">
+          <span>Dor nas palavras dele</span>
+          <textarea id="pain" rows="3" maxlength="2000" placeholder="Ex.: perde clientes quando está a cortar e não consegue atender"></textarea>
+        </label>
+        <p id="pain-status" class="status" role="status" aria-live="polite"></p>
+
+        <label class="field notes-field">
+          <span>Notas</span>
+          <textarea id="notes" rows="4" maxlength="5000" placeholder="O que disseram, quando ligar de novo…"></textarea>
+        </label>
+        <p id="notes-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <div id="recorder"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="/ficha.js"></script>
+</body>
+</html>

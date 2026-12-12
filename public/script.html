@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Script da chamada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">← Fichas</a>
+    <nav class="topnav" aria-label="Páginas"><a href="/procurar.html">Procurar</a><a href="/script.html" aria-current="page">Script</a></nav>
+  </header>
+
+  <main class="page editor">
+    <div class="editor-main">
+      <h1>Script da chamada <span id="script-version" class="badge"></span></h1>
+      <p class="intro">Muda o texto e carrega em <strong>Gravar</strong> (ou Ctrl+S). Gravar substitui a versão atual; antes disso, o servidor guarda uma cópia da anterior em <code>scripts/backups/</code>.</p>
+      <div id="editor-form" class="editor-form"><p class="empty">A carregar…</p></div>
+    </div>
+
+    <aside class="editor-side" aria-label="Gravar e pré-visualizar">
+      <section class="card">
+        <button id="save" type="button" disabled>Gravar</button>
+        <p id="save-status" class="status" role="status" aria-live="polite"></p>
+        <ul id="errors" class="errors" hidden></ul>
+      </section>
+      <section class="card" aria-labelledby="fields-title">
+        <h2 id="fields-title">Campos</h2>
+        <p class="hint">Clica numa frase e depois num campo para o pôr onde está o cursor.</p>
+        <div id="field-buttons" class="field-buttons"></div>
+      </section>
+      <section class="card" aria-labelledby="preview-title">
+        <h2 id="preview-title">Pré-visualização</h2>
+        <label class="field">
+          <span>Com os dados de</span>
+          <select id="preview-business"><option value="">Sem ficha (campos vazios)</option></select>
+        </label>
+        <div id="preview" class="preview" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/script-editor.js"></script>
+</body>
+</html>

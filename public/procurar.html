@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procurar clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">← Fichas</a>
+    <nav class="topnav" aria-label="Páginas"><a href="/procurar.html" aria-current="page">Procurar</a><a href="/script.html">Script</a></nav>
+    <span id="demo-badge" class="badge" hidden>Modo demonstração</span>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="discover-title">
+      <h1 id="discover-title">Procurar clientes numa zona</h1>
+      <p class="intro">Encontra as barbearias de uma zona e vê logo quais parecem ter mais a ganhar. Escolhes as que te interessam e cada uma vira uma ficha completa.</p>
+
+      <form id="discover-form" class="search discover-search">
+        <label class="field">
+          <span>Zona ou cidade</span>
+          <input name="city" type="text" required minlength="2" maxlength="80" autocomplete="off" placeholder="Coimbra">
+        </label>
+        <label class="field">
+          <span>Quantas</span>
+          <select name="limit">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>O que procurar</span>
+          <input name="term" type="text" maxlength="60" autocomplete="off" value="barbearia">
+        </label>
+        <button id="discover-button" type="submit">Procurar</button>
+      </form>
+      <p id="search-cost" class="hint"></p>
+      <p id="discover-status" class="status" role="status" aria-live="polite"></p>
+      <div id="banners"></div>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <div id="results-toolbar" class="results-toolbar" hidden>
+        <div>
+          <h2 id="results-title" class="section-title">Resultados</h2>
+          <p id="results-summary" class="hint"></p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="select-top" type="button" class="secondary small">Escolher as 10 melhores</button>
+          <button id="clear-selection" type="button" class="secondary small">Limpar</button>
+          <button id="create-sheets" type="button" disabled>Criar fichas</button>
+        </div>
+        <p id="create-cost" class="hint"></p>
+      </div>
+      <ul id="results" class="discover-list"></ul>
+      <p class="hint score-legend">A pontuação prévia usa só os dados do Google: sem website (+3), só página social (+2), perfil por reclamar (+2), poucas reviews (+2), poucas fotos (+1), nota baixa (+1), já tem marcação no Google (−2). A ficha completa vê depois o website, as reviews e o Instagram.</p>
+    </section>
+  </main>
+
+  <script type="module" src="/discover.js"></script>
+</body>
+</html>
